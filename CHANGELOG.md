@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Antigravity CLI (`agy`) source: indexes `~/.gemini/antigravity-cli/brain/<id>/.system_generated/logs/transcript_full.jsonl`,
+  an append-only step log, when that directory exists. `--source agy` (CLI and MCP) selects it.
+  Indexed: the user's request (the `<USER_REQUEST>` body only), model replies, thinking,
+  tool calls with their command/file targets, and tool results. Skipped: system reminders,
+  transport errors and compaction checkpoints. Token usage is summed per model.
+  The project comes from agy's `history.jsonl` when it records the conversation; other
+  conversations have none.
+- A source can keep the claude-code fallback out of its own tree: agy keeps chunk copies
+  and scratch `.jsonl` files next to its transcripts, which were otherwise indexed as
+  Claude Code sessions.
+
 ## [0.24.0] - 2026-11-07
 
 A raw_json retention window that a full reindex respects (openspec change

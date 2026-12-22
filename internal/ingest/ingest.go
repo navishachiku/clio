@@ -79,6 +79,7 @@ func New(database *db.DB, log *slog.Logger) *Ingester {
 func NewWithBuiltinSources(database *db.DB, log *slog.Logger) *Ingester {
 	ing := New(database, log)
 	ing.addCodexSource()
+	ing.addAgySource()
 	return ing
 }
 
@@ -118,7 +119,7 @@ func (ing *Ingester) IngestAll(ctx context.Context, projectsDir string, force bo
 	// Span every registered source: a missing/unavailable extra root (e.g. Codex not
 	// installed) is logged inside extraRoots/WalkSessionFiles, never fatal.
 	for _, root := range ing.extraRoots() {
-		more, werr := WalkSessionFiles(root, ing.log)
+		more, werr := ing.WalkFiles(root)
 		if werr != nil {
 			ing.log.Warn("walk source root failed", "root", root, "err", werr)
 			continue

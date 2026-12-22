@@ -631,8 +631,9 @@ func coverageBySource(database *db.DB, roots []string) (ok bool, detail string, 
 
 	ok = true
 	var parts []string
+	walker := ingest.NewWithBuiltinSources(database, nil) // counts only files a source would ingest
 	for _, root := range roots {
-		files, werr := ingest.WalkSessionFiles(root, nil)
+		files, werr := walker.WalkFiles(root)
 		if werr != nil {
 			ok = false
 			parts = append(parts, fmt.Sprintf("%s: walk error: %s", filepath.Base(root), werr.Error()))

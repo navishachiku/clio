@@ -71,6 +71,7 @@ clio show <id> --include-subagents         # ...and inline its Claude Code subag
 clio activity --by file --since 7d         # files touched / commands run / tools used
 clio search "race" --source codex          # also index & search OpenAI Codex CLI history (opt-in; default: Claude Code only)
 clio activity --by command --source codex  # ...and break down Codex commands / files / tools too
+clio search "race" --source agy            # Antigravity CLI (agy) history too (~/.gemini/antigravity-cli/brain)
 clio usage --since 30d                     # token usage by session / project / model
 clio recall                                # recent-activity digest for the current project (opens with where the last session left off)
 clio file-history internal/search/rank.go  # which past sessions read/edited this file, newest first

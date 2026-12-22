@@ -72,6 +72,12 @@ var Seed = []Entry{
 		RootLabel: "codex sessions dir",
 		RootDir:   config.CodexSessionsDir,
 	},
+	{
+		Name:      model.SourceAgy,
+		Label:     "[agy]",
+		RootLabel: "agy brain dir",
+		RootDir:   config.AgyBrainDir,
+	},
 }
 
 // Names returns the registered source names, in Seed order.
@@ -210,7 +216,12 @@ func NonDefaultRootLabelsProse() string {
 		if e.Name == def {
 			continue
 		}
-		labels = append(labels, "a "+capitalize(e.RootLabel))
+		label := capitalize(e.RootLabel)
+		article := "a "
+		if label != "" && strings.ContainsRune("AEIOU", rune(label[0])) {
+			article = "an "
+		}
+		labels = append(labels, article+label)
 	}
 	switch len(labels) {
 	case 0:

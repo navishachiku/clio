@@ -103,8 +103,48 @@ func (ing *Ingester) sourceFor(path string) Source {
 		if s.Owns(path) {
 			return s
 		}
+		if c, ok := s.(treeClaimer); ok && c.ClaimsUnder(path) {
+			return nil // inside a source's own tree but not one of its transcripts
+		}
 	}
 	return nil
+}
+
+// treeClaimer is implemented by a source whose root holds other .jsonl files that
+// are not transcripts (agy keeps chunk copies and scratch files next to them).
+// Without it, the claude-code fallback would index those files as Claude sessions.
+type treeClaimer interface {
+	ClaimsUnder(path string) bool
+}
+
+// WalkFiles returns the .jsonl files under root that a registered source owns, so
+// files a source keeps out of the claude-code fallback are not counted or queued.
+func (ing *Ingester) WalkFiles(root string) ([]string, error) {
+	files, err := WalkSessionFiles(root, ing.log)
+	if err != nil {
+		return nil, err
+	}
+	out := files[:0]
+	for _, f := range files {
+		if ing.sourceFor(f) != nil {
+			out = append(out, f)
+		}
+	}
+	return out, nil
+}
+
+// addAgySource registers the Antigravity CLI source rooted at its brain dir, only
+// when that directory exists (see addCodexSource).
+func (ing *Ingester) addAgySource() {
+	root, err := config.AgyBrainDir()
+	if err != nil {
+		ing.log.Warn("agy brain dir unavailable", "err", err)
+		return
+	}
+	if fi, statErr := os.Stat(root); statErr != nil || !fi.IsDir() {
+		return
+	}
+	ing.AddSource(agySource{root: root})
 }
 
 // extraRoots is the union of registered sources' extra roots, for IngestAll and

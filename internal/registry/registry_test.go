@@ -14,7 +14,7 @@ import (
 // values (tasks.md §1.1/§1.2 acceptance).
 func TestNamesMatchesTwoSourceSeed(t *testing.T) {
 	got := Names()
-	want := []string{model.SourceClaudeCode, model.SourceCodex}
+	want := []string{model.SourceClaudeCode, model.SourceCodex, model.SourceAgy}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("Names() = %v, want %v", got, want)
 	}
@@ -22,7 +22,7 @@ func TestNamesMatchesTwoSourceSeed(t *testing.T) {
 
 func TestEnumValuesAppendsAll(t *testing.T) {
 	got := EnumValues()
-	want := []string{model.SourceClaudeCode, model.SourceCodex, All}
+	want := []string{model.SourceClaudeCode, model.SourceCodex, model.SourceAgy, All}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("EnumValues() = %v, want %v", got, want)
 	}
@@ -74,8 +74,8 @@ func TestLabel(t *testing.T) {
 // filesystem state (Present/Dir/Err vary by host).
 func TestRootsReflectsSeedOrderAndDefault(t *testing.T) {
 	roots := Roots()
-	if len(roots) != 2 {
-		t.Fatalf("Roots() len = %d, want 2", len(roots))
+	if len(roots) != 3 {
+		t.Fatalf("Roots() len = %d, want 3", len(roots))
 	}
 	if roots[0].Name != model.SourceClaudeCode || !roots[0].IsDefault {
 		t.Errorf("Roots()[0] = %+v, want claude-code/IsDefault=true", roots[0])
@@ -112,10 +112,10 @@ func TestFakeSeedEntryAppearsInHelpersWithoutCodeEdits(t *testing.T) {
 		},
 	})
 
-	if got, want := Names(), []string{model.SourceClaudeCode, model.SourceCodex, "fake-tool"}; !reflect.DeepEqual(got, want) {
+	if got, want := Names(), []string{model.SourceClaudeCode, model.SourceCodex, model.SourceAgy, "fake-tool"}; !reflect.DeepEqual(got, want) {
 		t.Errorf("Names() with fake entry = %v, want %v", got, want)
 	}
-	if got, want := EnumValues(), []string{model.SourceClaudeCode, model.SourceCodex, "fake-tool", All}; !reflect.DeepEqual(got, want) {
+	if got, want := EnumValues(), []string{model.SourceClaudeCode, model.SourceCodex, model.SourceAgy, "fake-tool", All}; !reflect.DeepEqual(got, want) {
 		t.Errorf("EnumValues() with fake entry = %v, want %v", got, want)
 	}
 	if !IsValid("fake-tool") {
@@ -131,10 +131,10 @@ func TestFakeSeedEntryAppearsInHelpersWithoutCodeEdits(t *testing.T) {
 	}
 
 	roots := Roots()
-	if len(roots) != 3 {
-		t.Fatalf("Roots() with fake entry len = %d, want 3", len(roots))
+	if len(roots) != 4 {
+		t.Fatalf("Roots() with fake entry len = %d, want 4", len(roots))
 	}
-	fake := roots[2]
+	fake := roots[3]
 	if fake.Name != "fake-tool" || fake.IsDefault || fake.Exists || fake.IsDir {
 		t.Errorf("Roots()[2] = %+v, want fake-tool/IsDefault=false/Exists=false/IsDir=false", fake)
 	}

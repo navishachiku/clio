@@ -26,6 +26,16 @@ func CodexSessionsDir() (string, error) {
 	return filepath.Join(home, ".codex", "sessions"), nil
 }
 
+// AgyBrainDir is where Antigravity CLI (agy) keeps one directory per conversation
+// (~/.gemini/antigravity-cli/brain/<id>/.system_generated/logs/transcript_full.jsonl).
+func AgyBrainDir() (string, error) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return "", err
+	}
+	return filepath.Join(home, ".gemini", "antigravity-cli", "brain"), nil
+}
+
 // ClaudeConfigFile is Claude Code's main settings file (~/.claude.json).
 func ClaudeConfigFile() (string, error) {
 	home, err := os.UserHomeDir()

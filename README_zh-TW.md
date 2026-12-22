@@ -70,6 +70,7 @@ clio show <id> --include-subagents         # ...並內嵌其 Claude Code 子代�
 clio activity --by file --since 7d        # 動過的檔／跑過的指令／用過的工具
 clio search "race" --source codex          # 也索引／搜尋 OpenAI Codex CLI 歷史（opt-in；預設只看 Claude Code）
 clio activity --by command --source codex  # ...Codex 的指令／檔案／工具活動也能拆解
+clio search "race" --source agy            # Antigravity CLI（agy）的歷史也能搜（~/.gemini/antigravity-cli/brain）
 clio usage --since 30d                     # 依 session／專案／模型看 token 用量
 clio recall                               # 目前專案的近況摘要（開頭是上一個 session 停在哪）
 clio file-history internal/search/rank.go  # 哪些過去的 session 讀過／改過這個檔，最新在前

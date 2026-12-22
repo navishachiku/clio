@@ -138,13 +138,13 @@ func TestCodexActivityTargetsEndToEnd(t *testing.T) {
 		t.Fatalf("redacted secret command not surfaced (over-redaction dropped it?); got %v", gotCmds)
 	}
 
-	def, err := sessions.ActivityByKind(ctx, database, "command", 0, "", "", 50)
+	def, err := sessions.ActivityByKind(ctx, database, "command", 0, "", "claude-code", 50)
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, c := range def {
 		if c.Value == "git status --short" {
-			t.Fatal("codex command leaked into the default claude-code source")
+			t.Fatal("codex command leaked into the claude-code source")
 		}
 	}
 

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-22
+
+Fork release (navishachiku/clio), based on upstream v0.24.0. No reindex is needed after
+upgrading: a running `clio mcp` picks up agy history on its next start.
+
+### Changed
+
+- **An omitted `--source` / MCP `source` now means every source (`all`).** Search, ask,
+  list, show/read_session, activity, usage, recall, file-history and the TUI cover Claude
+  Code, Codex and agy unless a source is named. Results from non-primary sources keep
+  their `[codex]` / `[agy]` label. `prune-raw` writes, so its default stays `claude-code`.
+
 ### Added
 
 - Antigravity CLI (`agy`) source: indexes `~/.gemini/antigravity-cli/brain/<id>/.system_generated/logs/transcript_full.jsonl`,

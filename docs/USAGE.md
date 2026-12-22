@@ -301,7 +301,7 @@ backfill: `clio index --full`.
 | `--by` | Group by `session`\|`project`\|`model` | 分組方式 | `session` |
 | `--since` | Only sessions active since | 期間起點 | — |
 | `--project` | Filter by project path prefix | 依專案前綴過濾 | — |
-| `--source` | One source, or `all` | 來源過濾 | default source |
+| `--source` | One source, or `all` | 來源過濾 | `all` |
 | `--quota` | Show last-observed quota snapshots | 顯示額度快照 | off |
 | `--model` | Only sessions with usage attributed to this model | 依模型過濾 | — |
 
@@ -346,7 +346,7 @@ shrinks on disk only with `--vacuum` (or a later VACUUM).
 | `--older-than` | Prune sessions older than this (14d, 30d, 12h, YYYY-MM-DD) | 早於此的 session | required |
 | `--dry-run` | Report only; write nothing (wins over --vacuum) | 只報告不寫入 | off |
 | `--vacuum` | VACUUM after pruning to shrink the file | prune 後 VACUUM 縮檔 | off |
-| `--source` | One source, or `all` | 來源過濾 | default source |
+| `--source` | One source, or `all` | 來源過濾 | `claude-code` (prune-raw writes, so it keeps the primary source) |
 | `--project` | Only sessions under this project prefix | 依專案前綴過濾 | — |
 
 ```bash

@@ -18,7 +18,7 @@ type Options struct {
 	Tool              string // restrict to sessions that used this tool (exact name)
 	Ran               string // restrict to sessions that ran a command containing this substring
 	MaxPerSession     int    // cap candidates per session in Retrieve (0 = no cap)
-	Source            string // "" / "claude-code" (default) | "codex" | "all"
+	Source            string // a source name, or "" / "all" (default: every source)
 }
 
 // Result is one matched message.

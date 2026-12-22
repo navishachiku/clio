@@ -41,7 +41,7 @@ type searchHit struct {
 type searchView struct {
 	db            *db.DB
 	ctx           context.Context
-	source        string // source filter: "" / "claude-code" | "codex" | "all"
+	source        string // source filter: a source name, or "" / "all" (every source)
 	width, height int
 	query         string
 	gen           int  // bumps on each query change; stale ticks/results are dropped

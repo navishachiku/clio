@@ -41,11 +41,11 @@ func TestFiveToolsSourceEnumGoldenThreeSourceSeed(t *testing.T) {
 	// keep reading identically after switching to registry-derived
 	// generation).
 	wantDescription := map[string]string{
-		"search":           "Which tool's history: claude-code (default), codex, agy, or all",
-		"ask":              "Which tool's history: claude-code (default), codex, agy, or all",
-		"list_sessions":    "Which tool's history: claude-code (default), codex, agy, or all",
-		"activity_summary": "Which tool's history: claude-code (default), codex, agy, or all",
-		"read_session":     "Source filter for prefix resolution: claude-code (default), codex, agy, or all",
+		"search":           "Which tool's history: claude-code, codex, agy, or all (default)",
+		"ask":              "Which tool's history: claude-code, codex, agy, or all (default)",
+		"list_sessions":    "Which tool's history: claude-code, codex, agy, or all (default)",
+		"activity_summary": "Which tool's history: claude-code, codex, agy, or all (default)",
+		"read_session":     "Source filter for prefix resolution: claude-code, codex, agy, or all (default)",
 	}
 	for _, name := range sourceTools {
 		st, ok := tools[name]
@@ -56,8 +56,8 @@ func TestFiveToolsSourceEnumGoldenThreeSourceSeed(t *testing.T) {
 		if got, ok := src["enum"].([]string); !ok || !reflect.DeepEqual(got, wantEnum) {
 			t.Errorf("%s: source enum = %v, want %v", name, src["enum"], wantEnum)
 		}
-		if got, ok := src["default"].(string); !ok || got != "claude-code" {
-			t.Errorf("%s: source default = %v, want %q", name, src["default"], "claude-code")
+		if got, ok := src["default"].(string); !ok || got != "all" {
+			t.Errorf("%s: source default = %v, want %q", name, src["default"], "all")
 		}
 		if got, ok := src["description"].(string); !ok || got != wantDescription[name] {
 			t.Errorf("%s: source description = %v, want %q", name, src["description"], wantDescription[name])

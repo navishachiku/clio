@@ -92,7 +92,7 @@ func handleSearch(database *db.DB, beforeRead func(context.Context)) func(contex
 			Role:              req.GetString("role", ""),
 			Limit:             clamp(req.GetInt("limit", defaultSearchLimit), defaultSearchLimit, maxSearchLimit),
 			IncludeToolOutput: req.GetBool("include_tool_output", false),
-			Source:            req.GetString("source", registry.DefaultSource()),
+			Source:            req.GetString("source", registry.DefaultFilter()),
 		})
 		if err != nil {
 			return mcp.NewToolResultError(err.Error()), nil
@@ -132,7 +132,7 @@ func handleListSessions(database *db.DB, beforeRead func(context.Context)) func(
 			Tool:             req.GetString("tool", ""),
 			Ran:              req.GetString("ran", ""),
 			IncludeSubagents: req.GetBool("include_subagents", false),
-			Source:           req.GetString("source", registry.DefaultSource()),
+			Source:           req.GetString("source", registry.DefaultFilter()),
 		})
 		if err != nil {
 			return mcp.NewToolResultError(err.Error()), nil
@@ -171,7 +171,7 @@ func handleActivitySummary(database *db.DB, beforeRead func(context.Context)) fu
 		}
 		groupBy := req.GetString("group_by", "day")
 		maxChars := maxCharsOf(req)
-		source := req.GetString("source", registry.DefaultSource())
+		source := req.GetString("source", registry.DefaultFilter())
 		switch groupBy {
 		case "day", "project":
 			buckets, err := sessions.ActivitySummary(ctx, database, since, groupBy, req.GetString("project", ""), source)
@@ -248,7 +248,7 @@ func handleReadSession(database *db.DB, beforeRead func(context.Context)) func(c
 		if err != nil {
 			return mcp.NewToolResultError("uuid is required"), nil
 		}
-		sess, err := sessions.ResolvePrefix(ctx, database, uuid, req.GetString("source", registry.DefaultSource()))
+		sess, err := sessions.ResolvePrefix(ctx, database, uuid, req.GetString("source", registry.DefaultFilter()))
 		if err != nil {
 			// An ambiguous prefix lists its candidates with RFC 3339 times,
 			// like every other MCP tool (AmbiguousError.Error).
@@ -572,7 +572,7 @@ func handleAsk(database *db.DB, beforeRead func(context.Context)) func(context.C
 			Since:         parseSince(req.GetString("since", "")),
 			MaxSessions:   clamp(req.GetInt("limit", defaultAskSessions), defaultAskSessions, maxAskSessions),
 			MaxTokens:     clampRange(req.GetInt("max_tokens", defaultMaxTokens), defaultMaxTokens, minMaxTokens, maxMaxTokens),
-			Source:        req.GetString("source", registry.DefaultSource()),
+			Source:        req.GetString("source", registry.DefaultFilter()),
 		})
 		if err != nil {
 			return mcp.NewToolResultError(err.Error()), nil

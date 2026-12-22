@@ -23,12 +23,17 @@ import (
 var osExecutable = os.Executable
 
 // addSourceFlag registers the shared --source flag (which agent tool's history to
-// read), defaulting to the registry's default source (Claude Code) so existing
-// behavior is unchanged. Accepted values and their order are derived from the
+// read), defaulting to every source (registry.DefaultFilter). Accepted values and their order are derived from the
 // source registry rather than hardcoded, so a source added to the registry
 // appears in --help without editing this function.
 func addSourceFlag(cmd *cobra.Command, p *string) {
-	cmd.Flags().StringVar(p, "source", registry.DefaultSource(),
+	addSourceFlagDefault(cmd, p, registry.DefaultFilter())
+}
+
+// addSourceFlagDefault is addSourceFlag with an explicit default, for a command
+// that writes (prune-raw) and so keeps the primary source as its default scope.
+func addSourceFlagDefault(cmd *cobra.Command, p *string, def string) {
+	cmd.Flags().StringVar(p, "source", def,
 		"Which tool's history: "+strings.Join(registry.EnumValues(), " | "))
 }
 

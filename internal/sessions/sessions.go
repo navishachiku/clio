@@ -59,8 +59,8 @@ type ListFilter struct {
 	// parent). ParentSession instead lists exactly one parent's children.
 	IncludeSubagents bool
 	ParentSession    string
-	// Source restricts the listing to one originating tool: "" / "claude-code"
-	// (default) lists Claude Code only, "codex" only Codex, "all" every source.
+	// Source restricts the listing to one originating tool: a source name lists
+	// only that tool; "" or "all" (the default) lists every source.
 	Source string
 	// ExcludeSession drops this session and its subagent children: the recall
 	// hook fires for the session being opened, which must not recall itself.
@@ -202,7 +202,7 @@ func GetSession(ctx context.Context, q Querier, uuid string) (Session, error) {
 
 // ResolvePrefix resolves a full uuid or unambiguous prefix to a Session. An exact
 // uuid match is honored regardless of source (an exact id is explicit intent); a
-// prefix match is restricted to the requested source ("" / "claude-code" default),
+// prefix match is restricted to the requested source ("" / "all" by default: every source),
 // so a short prefix never reaches across tools unless asked. An ambiguous prefix
 // returns an *AmbiguousError listing the candidates. All reads share one
 // snapshot, so a concurrent ingest cannot make the listing disagree with the
@@ -689,7 +689,7 @@ func GetRecall(ctx context.Context, database *db.DB, projectPrefix, excludeSessi
 	if err != nil {
 		return Recall{}, err
 	}
-	// Recall is Claude-Code-only by policy: pass the default ("") source.
+	// Recall takes no --source: the empty source covers every tool (registry.DefaultFilter).
 	// Files outside the project (scratchpads, other repos a session peeked at)
 	// say nothing about where this project left off.
 	files, err := activityByKind(ctx, database, activityQuery{kind: "file", since: since, project: projectPrefix,

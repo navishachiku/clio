@@ -15,6 +15,7 @@ import (
 	"github.com/linhn0617/clio/internal/db"
 	"github.com/linhn0617/clio/internal/ingest"
 	"github.com/linhn0617/clio/internal/lock"
+	"github.com/linhn0617/clio/internal/registry"
 	"github.com/linhn0617/clio/internal/sessions"
 	"github.com/linhn0617/clio/internal/timeutil"
 )
@@ -68,7 +69,7 @@ prunes the same way on its own, and --full keeps old sessions blank: run
 	cmd.Flags().StringVar(&olderThan, "older-than", "", "Prune sessions older than this (14d, 30d, 12h, YYYY-MM-DD) — required")
 	cmd.Flags().BoolVar(&dryRun, "dry-run", false, "Report what would be pruned; write nothing (takes precedence over --vacuum)")
 	cmd.Flags().BoolVar(&doVacuum, "vacuum", false, "VACUUM after pruning to shrink the file on disk")
-	addSourceFlag(cmd, &source)
+	addSourceFlagDefault(cmd, &source, registry.DefaultSource())
 	cmd.Flags().StringVar(&project, "project", "", "Only sessions under this project path prefix")
 	return cmd
 }

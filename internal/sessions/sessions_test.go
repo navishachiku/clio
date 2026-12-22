@@ -77,8 +77,11 @@ func TestListSessionsFilterBySource(t *testing.T) {
 		}
 		return out
 	}
-	if got := ids(ListFilter{}); len(got) != 1 || got[0] != "cc-1" {
-		t.Fatalf("default source: got %v want [cc-1]", got)
+	if got := ids(ListFilter{}); len(got) != 2 {
+		t.Fatalf("default (every source): got %v want 2", got)
+	}
+	if got := ids(ListFilter{Source: "claude-code"}); len(got) != 1 || got[0] != "cc-1" {
+		t.Fatalf("source=claude-code: got %v want [cc-1]", got)
 	}
 	if got := ids(ListFilter{Source: "codex"}); len(got) != 1 || got[0] != "cx-1" {
 		t.Fatalf("source=codex: got %v want [cx-1]", got)

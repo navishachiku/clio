@@ -104,6 +104,11 @@ func DefaultSource() string {
 	return Seed[0].Name
 }
 
+// DefaultFilter is the source filter applied when --source/source is omitted:
+// every source. DefaultSource stays the primary source (unlabelled, the
+// claude-dir check in doctor); it is no longer what an omitted filter means.
+func DefaultFilter() string { return All }
+
 // IsValid reports whether name is a registered source name. All is not a
 // registered source — it is a filter-only pseudo-value — so IsValid("all")
 // is false; callers that also accept "all" (and "") check for it separately.

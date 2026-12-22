@@ -43,8 +43,8 @@ func TestAddSourceFlagGoldenDefaultAndHelp(t *testing.T) {
 	if f == nil {
 		t.Fatal("expected --source flag to be registered")
 	}
-	if f.DefValue != "claude-code" {
-		t.Errorf("--source default = %q, want %q", f.DefValue, "claude-code")
+	if f.DefValue != "all" {
+		t.Errorf("--source default = %q, want %q", f.DefValue, "all")
 	}
 	if want := "Which tool's history: claude-code | codex | agy | all"; f.Usage != want {
 		t.Errorf("--source usage = %q, want %q", f.Usage, want)
@@ -197,4 +197,13 @@ func TestOpenForQueryDefersToLiveLeader(t *testing.T) {
 		t.Fatalf("openAndCatchUp: %v", err)
 	}
 	defer d.Close()
+}
+
+// prune-raw writes (it blanks raw_json), so an omitted --source keeps it on the
+// primary source instead of the every-source default the read commands use.
+func TestPruneRawSourceDefaultStaysPrimary(t *testing.T) {
+	f := newPruneRawCmd().Flags().Lookup("source")
+	if f == nil || f.DefValue != registry.DefaultSource() {
+		t.Fatalf("prune-raw --source default = %v, want %q", f, registry.DefaultSource())
+	}
 }

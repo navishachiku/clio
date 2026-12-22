@@ -70,7 +70,7 @@ func TestFileHistorySubagentRollsUpToParent(t *testing.T) {
 	}
 }
 
-func TestFileHistoryClaudeCodeOnly(t *testing.T) {
+func TestFileHistoryCoversEverySource(t *testing.T) {
 	d := testDB(t)
 	addSessionAt(t, d, "cc", "/p", 1000, "")
 	if _, err := d.Exec(`INSERT INTO sessions(uuid, project_path, source_file, ended_at, turn_count, title, source) VALUES ('cx','/p','cx.jsonl',2000,1,'codex one','codex')`); err != nil {
@@ -82,8 +82,8 @@ func TestFileHistoryClaudeCodeOnly(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(rows) != 1 || rows[0].SessionUUID != "cc" || newest != 900 {
-		t.Fatalf("codex rows must be excluded from rows and newestTS, got %+v newest=%d", rows, newest)
+	if len(rows) != 2 || rows[0].SessionUUID != "cx" || newest != 1900 {
+		t.Fatalf("codex rows must count like Claude Code rows (newest first), got %+v newest=%d", rows, newest)
 	}
 }
 

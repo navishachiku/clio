@@ -29,7 +29,7 @@ type Options struct {
 	Window        int    // dialogue turns each side of a hit (default 2)
 	MaxExcerptLen int    // per-excerpt rune cap (default 600)
 	MaxTokens     int    // global budget over the bundle's excerpt text (default 2000)
-	Source        string // "" / "claude-code" (default) | "codex" | "all"
+	Source        string // a source name, or "" / "all" (default: every source)
 }
 
 // Answer is the evidence bundle for a question: ranked sessions, each with

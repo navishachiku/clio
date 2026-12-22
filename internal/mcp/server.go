@@ -21,17 +21,7 @@ import (
 // the registry appears in every tool's description without editing this
 // file (codex review P1 finding #1).
 func sourceDescription(prefix string) string {
-	def := registry.DefaultSource()
-	names := registry.Names()
-	parts := make([]string, len(names))
-	for i, n := range names {
-		if n == def {
-			parts[i] = n + " (default)"
-		} else {
-			parts[i] = n
-		}
-	}
-	return prefix + ": " + strings.Join(parts, ", ") + ", or " + registry.All
+	return prefix + ": " + strings.Join(registry.Names(), ", ") + ", or " + registry.All + " (default)"
 }
 
 // sourceOptions returns the "source" parameter's description, enum, and
@@ -45,7 +35,7 @@ func sourceOptions(prefix string) []mcp.PropertyOption {
 	return []mcp.PropertyOption{
 		mcp.Description(sourceDescription(prefix)),
 		mcp.Enum(registry.EnumValues()...),
-		mcp.DefaultString(registry.DefaultSource()),
+		mcp.DefaultString(registry.DefaultFilter()),
 	}
 }
 

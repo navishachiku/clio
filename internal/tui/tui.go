@@ -39,7 +39,7 @@ type Model struct {
 
 // New builds the root model over an open index. ctx is threaded into every
 // sub-view so their database queries are cancelled when the program exits. source
-// ("" / "claude-code" | "codex" | "all") scopes the data views to one tool.
+// (a source name, or "" / "all" for every source) scopes the data views to one tool.
 func New(ctx context.Context, database *db.DB, source string) Model {
 	return Model{
 		db:       database,

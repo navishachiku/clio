@@ -66,8 +66,11 @@ func TestSearchFilterBySource(t *testing.T) {
 		}
 		return out
 	}
-	if got := hits(Options{}); len(got) != 1 || got[0] != "cc-1:claude-code" {
-		t.Fatalf("default: %v want [cc-1:claude-code]", got)
+	if got := hits(Options{}); len(got) != 2 {
+		t.Fatalf("default (every source): %v want 2", got)
+	}
+	if got := hits(Options{Source: "claude-code"}); len(got) != 1 || got[0] != "cc-1:claude-code" {
+		t.Fatalf("claude-code: %v want [cc-1:claude-code] (NULL source counts as claude-code)", got)
 	}
 	if got := hits(Options{Source: "codex"}); len(got) != 1 || got[0] != "cx-1:codex" {
 		t.Fatalf("codex: %v want [cx-1:codex]", got)
